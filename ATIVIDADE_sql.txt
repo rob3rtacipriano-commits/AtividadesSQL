@@ -1,0 +1,797 @@
+Curso de Desenvolvimento de Sistemas
+Data: 21/05/25
+Nome: Roberta Cipriano		Turma:1
+
+EX:1
+
+mysql> CREATE DATABASE Loja;
+Query OK, 0 rows affected (0.498 sec)
+
+mysql> USE Loja;
+Database changed
+mysql> CREATE TABLE Clientes (
+    ->     id INT PRIMARY KEY AUTO_INCREMENT,     nome VARCHAR(100) NOT NULL
+    -> );
+Query OK, 0 rows affected (0.498 sec)
+
+mysql> CREATE TABLE Vendas (
+    ->     id INT PRIMARY KEY AUTO_INCREMENT,     cliente_id INT,     valor DECIMAL(10, 2) NOT NULL,
+    ->     data_venda DATE,
+    ->     FOREIGN KEY (cliente_id) REFERENCES Clientes(id)
+    -> );
+Query OK, 0 rows affected (0.478 sec)
+
+mysql> INSERT INTO Clientes (nome) VALUES
+    -> ('João Silva'), ('Maria Oliveira'), ('Carlos Souza');
+Query OK, 3 rows affected (0.110 sec)
+Records: 3  Duplicates: 0  Warnings: 0
+
+mysql> INSERT INTO Vendas (cliente_id, valor, data_venda) VALUES
+    -> (1, 150.50, '2023-01-10'),
+    -> (1, 200.75, '2023-02-15'),
+    -> (2, 300.00, '2023-01-20'), (3, 50.25, '2023-03-05'),
+    -> (3, 120.90, '2023-03-10');
+Query OK, 5 rows affected (0.139 sec)
+Records: 5  Duplicates: 0  Warnings: 0
+
+mysql> SELECT c.nome, SUM(v.valor) AS total_vendas
+    -> FROM Clientes c
+    -> JOIN Vendas v ON c.id = v.cliente_id
+    -> GROUP BY c.id;
++----------------+--------------+
+| nome           | total_vendas |
++----------------+--------------+
+| João Silva     |       351.25 |
+| Maria Oliveira |       300.00 |
+| Carlos Souza   |       171.15 |
++----------------+--------------+
+3 rows in set (0.055 sec)
+
+
+
+EX:2
+
+mysql> CREATE DATABASE escola;
+Query OK, 0 rows affected (0.478 sec)
+
+mysql> Use escola;
+Database changed
+mysql> CREATE TABLE Alunos (
+    -> id INT PRIMARY KEY AUTO_INCREMENT,
+    -> nome VARCHAR (100) NOT NULL,
+    -> nota DECIMAL (3, 1) NOT NULL
+    -> );
+Query OK, 0 rows affected (0.288 sec)
+
+mysql> INSERT INTO Alunos (nome, nota) VALUES
+    -> ('Ana', 8.5), ('Bruno', 5.0), ('Clara', 7.0), ('Daniel', 6.5);
+Query OK, 4 rows affected (0.146 sec)
+Records: 4  Duplicates: 0  Warnings: 0
+
+mysql>
+mysql> SELECT AVG (nota) AS media_aprovados
+    -> FROM Alunos
+    -> WHERE nota >= 6;
++-----------------+
+| media_aprovados |
++-----------------+
+|         7.33333 |
++-----------------+
+1 row in set (0.102 sec)
+
+
+
+
+EX:3
+
+mysql> CREATE DATABASE Empresa;
+Query OK, 1 row affected (0.176 sec)
+
+mysql> Use Empresa;
+Database changed
+mysql> CREATE TABLE Funcionarios (
+    -> id INT PRIMARY KEY AUTO_INCREMENT,
+    -> nome VARCHAR (100) NOT NULL,
+    -> departamento VARCHAR (50) NOT NULL
+    -> );
+Query OK, 0 rows affected (0.316 sec)
+
+mysql> INSERT INTO Funcionarios (nome, departamento) VALUES
+    -> ('Joao', 'TI'), ('Maria', 'RH'), ('Carlos', 'TI'), ('Ana', 'vendas'),
+    -> ('Pedro', 'TI');
+Query OK, 5 rows affected (0.045 sec)
+Records: 5  Duplicates: 0  Warnings: 0
+
+mysql> SELECT departamento, COUNT(*) AS qtd_funcionarios
+    -> FROM funcionarios
+    -> GROUP BY departamento
+    -> HAVING COUNT(*) >2;
++--------------+------------------+
+| departamento | qtd_funcionarios |
++--------------+------------------+
+| TI           |                3 |
++--------------+------------------+
+1 row in set (0.116 sec)
+
+
+
+EX:4
+
+mysql> CREATE DATABASE Supermercado;
+Query OK, 1 row affected (0.166 sec)
+
+mysql> USE Supermercado;
+Database changed
+mysql> CREATE TABLE Produtos (
+    ->  id INT PRIMARY KEY AUTO_INCREMENT,
+    ->  nome VARCHAR(100) NOT NULL,
+    ->  preco DECIMAL(10, 2) NOT NULL
+    -> );
+Query OK, 0 rows affected (0.213 sec)
+
+mysql> INSERT INTO Produtos (nome, preco) VALUES
+    -> ('Arroz', 25.90), ('TV', 1200.00), ('Leite', 5.50), ('Notebook', 3500.00);
+Query OK, 4 rows affected (0.153 sec)
+Records: 4  Duplicates: 0  Warnings: 0
+
+mysql> SELECT
+    ->  CASE
+    ->  WHEN preco > 100 THEN 'Caro'
+    ->  ELSE 'Barato'
+    ->  END AS categoria,
+    ->  COUNT(*) AS quantidade
+    -> FROM Produtos
+    -> GROUP BY categoria;
++-----------+------------+
+| categoria | quantidade |
++-----------+------------+
+| Barato    |          2 |
+| Caro      |          2 |
++-----------+------------+
+2 rows in set (0.107 sec)
+
+
+
+
+EX:5
+
+mysql> CREATE DATABASE RH;
+Query OK, 1 row affected (0.02 sec)
+
+mysql> USE RH;
+Database changed
+mysql> CREATE TABLE FUNCIONARIOS (
+    -> ID INT PRIMARY KEY AUTO_INCREMENT,
+    -> NOME VARCHAR (100) NOT NULL,
+    -> DEPARTAMENTO VARCHAR (50) NOT NULL,
+    -> SALARIO DECIMAL (10, 2) NOT NULL
+    -> );
+Query OK, 0 rows affected (0.05 sec)
+
+mysql> INSERT INTO FUNCIONARIOS (NOME, DEPARTAMENTO, SALARIO) VALUES
+    -> ('JOAO', 'TI', 5000.00),
+    -> ('MARIA', 'RH', 3500.00),
+    -> ('CARLOS', 'TI', 4500.00),
+    -> ('ANA', 'VENDAS', 3000.00);
+Query OK, 4 rows affected (0.02 sec)
+Records: 4  Duplicates: 0  Warnings: 0
+
+mysql> SELECT
+    -> DEPARTAMENTO,
+    -> AVG(SALARIO) AS MEDIA_SALARIAL,
+    -> MAX(SALARIO) AS MAIOR_SALARIAL,
+    -> MIN(SALARIO) AS MENOR_SALARIO
+    -> FROM FUNCIONARIOS
+    -> GROUP BY DEPARTAMENTO;
++--------------+----------------+----------------+---------------+
+| DEPARTAMENTO | MEDIA_SALARIAL | MAIOR_SALARIAL | MENOR_SALARIO |
++--------------+----------------+----------------+---------------+
+| TI           |    4750.000000 |        5000.00 |       4500.00 |
+| RH           |    3500.000000 |        3500.00 |       3500.00 |
+| VENDAS       |    3000.000000 |        3000.00 |       3000.00 |
++--------------+----------------+----------------+---------------+
+3 rows in set (0.02 sec)
+
+
+
+
+EX6(2-1):
+
+mysql> CREATE DATABASE LOJA_ELETRONICOS;
+Query OK, 1 row affected (0.01 sec)
+
+mysql> USE LOJA_ELETRONICOS;
+Database changed
+mysql> CREATE TABLE PRODUTOS (
+    -> ID INT PRIMARY KEY AUTO_INCREMENT,
+    -> NOME VARCHAR(100) NOT NULL),
+    -> CATEGORIA VARCHAR(50),
+    -> PRECO DECIMAL(10,2) NOT NULL,
+    -> ESTOQUE INT NOT NULL,
+    -> DATA_CADASTRO DATE
+    -> );
+mysql> CREATE TABLE produtos (
+    ->  id INT PRIMARY KEY AUTO_INCREMENT,
+    ->  nome VARCHAR(100) NOT NULL,
+    ->  categoria VARCHAR(50),
+    ->  preco DECIMAL(10,2) NOT NULL,
+    ->  estoque INT NOT NULL,
+    ->  data_cadastro DATE
+    -> );
+Query OK, 0 rows affected (0.03 sec)
+
+mysql> INSERT INTO PRODUTOS (NOME, CATEGORIA, PRECO, ESTOQUE, DATA_CADASTRO)
+    -> VALUES
+    -> ('Smartphone X', 'Celulares', 2999.90, 50, '2023-01-15'),
+    -> ('Notebook Pro', 'Computadores', 5499.90, 30, '2023-02-20'),
+    -> ('Tablet Lite', 'Tablets', 1299.90, 75, '2023-03-10'),
+    -> ('Fone Bluetooth', 'Acessórios', 299.90, 120, '2023-01-25'),
+    -> ('Smart TV 55"', 'Televisores', 3999.90, 25, '2023-04-05'),
+    -> ('Mouse Gamer', 'Acessórios', 249.90, 80, '2023-02-15');
+Query OK, 6 rows affected (0.01 sec)
+Records: 6  Duplicates: 0  Warnings: 0
+
+mysql> SELECT AVG(PRECO) AS PRECO_MEDIO FROM PRODUTOS;
++-------------+
+| PRECO_MEDIO |
++-------------+
+| 2391.566667 |
++-------------+
+1 row in set (0.01 sec)
+
+mysql> SELECT MAX(preco) AS maior_preco FROM produtos;
++-------------+
+| maior_preco |
++-------------+
+|     5499.90 |
++-------------+
+1 row in set (0.00 sec)
+
+mysql> SELECT CATEGORIA, COUNT(*) AS QUANTIDADE_PRODUTOS
+    -> FROM PRODUTOS
+    -> GROUP BY CATEGORIA;
++--------------+---------------------+
+| CATEGORIA    | QUANTIDADE_PRODUTOS |
++--------------+---------------------+
+| Celulares    |                   1 |
+| Computadores |                   1 |
+| Tablets      |                   1 |
+| Acessórios   |                   2 |
+| Televisores  |                   1 |
++--------------+---------------------+
+5 rows in set (0.01 sec)
+
+mysql> SELECT CATEGORIA, COUNT(*) AS QUANTIDADE_PRODUTOS
+    -> FROM PRODUTOS
+    -> GROUP BY CATEGORIA;
++--------------+---------------------+
+| CATEGORIA    | QUANTIDADE_PRODUTOS |
++--------------+---------------------+
+| Celulares    |                   1 |
+| Computadores |                   1 |
+| Tablets      |                   1 |
+| Acessórios   |                   2 |
+| Televisores  |                   1 |
++--------------+---------------------+
+5 rows in set (0.00 sec)
+
+mysql> SELECT categoria, SUM(preco * estoque) AS valor_total_estoque
+    -> FROM produtos
+    -> GROUP BY categoria;
++--------------+---------------------+
+| categoria    | valor_total_estoque |
++--------------+---------------------+
+| Celulares    |           149995.00 |
+| Computadores |           164997.00 |
+| Tablets      |            97492.50 |
+| Acessórios   |            55980.00 |
+| Televisores  |            99997.50 |
++--------------+---------------------+
+5 rows in set (0.00 sec)
+
+mysql> SELECT MIN(PRECO) AS MENOR_PRECO FROM PRODUTOS WHERE ESTOQUE > 0;
++-------------+
+| MENOR_PRECO |
++-------------+
+|      249.90 |
++-------------+
+1 row in set (0.00 sec)
+
+
+
+EX:2-2
+
+mysql> CREATE DATABASE CADASTRO_CLIENTES;
+Query OK, 1 row affected (0.01 sec)
+
+mysql> USE CADASTRO_CLIENTES;
+Database changed
+mysql> USE CADASTRO_CLIENTES;
+Database changed
+mysql> CREATE TABLE CLIENTES (
+    -> ID INT PRIMARY KEY AUTO_INCREMENT,
+    -> NOME_COMPLETO VARCHAR(100) NOT NULL,
+    -> EMAIL VARCHAR (100),
+    -> TELEFONE VARCHAR (20),
+    -> DATA_NASCIMENTO DATE,
+    -> CPF VARCHAR (14)
+    -> );
+Query OK, 0 rows affected (0.03 sec)
+
+mysql> INSERT INTO clientes (nome_completo, email, telefone, data_nascimento, cpf) VALUES
+    -> ('Maria da Silva', 'maria.silva@email.com', '(11)98765-4321', '1985-05-15', '123.456.789-00'),
+    -> ('João Oliveira', 'joao.oliveira@email.com', '(21)91234-5678', '1990-08-22', '987.654.321-00'),('Ana Paula Santos', 'ana.santos@email.com', '(31)99876-5432', '1988-11-30', '456.789.123-00'),
+    -> ('Carlos Eduardo Pereira', 'carlos.pereira@email.com', '(41)92345-6789', '1995-03-10', '789.123.456-00');
+Query OK, 4 rows affected (0.01 sec)
+Records: 4  Duplicates: 0  Warnings: 0
+
+mysql> SELECT NOME_COMPLETO,
+    -> SUBSTRING_INDEX (NOME_COMPLETO, ' ', 1) AS PRIMEIRO_NOME FROM CLIENTES;
++------------------------+---------------+
+| NOME_COMPLETO          | PRIMEIRO_NOME |
++------------------------+---------------+
+| Maria da Silva         | Maria         |
+| João Oliveira          | João          |
+| Ana Paula Santos       | Ana           |
+| Carlos Eduardo Pereira | Carlos        |
+| Maria da Silva         | Maria         |
+| João Oliveira          | João          |
+| Ana Paula Santos       | Ana           |
+| Carlos Eduardo Pereira | Carlos        |
++------------------------+---------------+
+8 rows in set (0.01 sec)
+
+mysql> SELECT
+    ->  nome_completo,
+    ->  REPLACE(REPLACE(cpf, '.', ''), '-', '') AS cpf_sem_formatacao
+    -> FROM clientes;
++------------------------+--------------------+
+| nome_completo          | cpf_sem_formatacao |
++------------------------+--------------------+
+| Maria da Silva         | 12345678900        |
+| João Oliveira          | 98765432100        |
+| Ana Paula Santos       | 45678912300        |
+| Carlos Eduardo Pereira | 78912345600        |
+| Maria da Silva         | 12345678900        |
+| João Oliveira          | 98765432100        |
+| Ana Paula Santos       | 45678912300        |
+| Carlos Eduardo Pereira | 78912345600        |
++------------------------+--------------------+
+8 rows in set (0.01 sec)
+
+mysql> SELECT
+    ->  nome_completo,
+    ->  COALESCE(email, CONCAT(LCASE(REPLACE(SUBSTRING_INDEX(nome_completo, ' ', 1), ' ', '')), '@empresa.com')) AS email_utilizado
+    -> FROM clientes;
++------------------------+--------------------------+
+| nome_completo          | email_utilizado          |
++------------------------+--------------------------+
+| Maria da Silva         | maria.silva@email.com    |
+| João Oliveira          | joao.oliveira@email.com  |
+| Ana Paula Santos       | ana.santos@email.com     |
+| Carlos Eduardo Pereira | carlos.pereira@email.com |
+| Maria da Silva         | maria.silva@email.com    |
+| João Oliveira          | joao.oliveira@email.com  |
+| Ana Paula Santos       | ana.santos@email.com     |
+| Carlos Eduardo Pereira | carlos.pereira@email.com |
++------------------------+--------------------------+
+8 rows in set (0.01 sec)
+
+mysql> SELECT
+    ->  nome_completo,
+    ->  LENGTH(nome_completo) AS tamanho_nome
+    -> FROM clientes;
++------------------------+--------------+
+| nome_completo          | tamanho_nome |
++------------------------+--------------+
+| Maria da Silva         |           14 |
+| João Oliveira          |           14 |
+| Ana Paula Santos       |           16 |
+| Carlos Eduardo Pereira |           22 |
+| Maria da Silva         |           14 |
+| João Oliveira          |           14 |
+| Ana Paula Santos       |           16 |
+| Carlos Eduardo Pereira |           22 |
++------------------------+--------------+
+8 rows in set (0.01 sec)
+
+mysql> SELECT
+    -> NOME_COMPLETO,
+    -> TELEFONE,
+    -> SUBSTRING(TELEFONE, 2, 2) AS DDD
+    -> FROM CLIENTES;
++------------------------+-----------------+------+
+| NOME_COMPLETO          | TELEFONE        | DDD  |
++------------------------+-----------------+------+
+| Maria da Silva         | (11) 98765-4321 | 11   |
+| João Oliveira          | (21) 91234-5678 | 21   |
+| Ana Paula Santos       | (31) 99876-5432 | 31   |
+| Carlos Eduardo Pereira | (41) 92345-6789 | 41   |
+| Maria da Silva         | (11)98765-4321  | 11   |
+| João Oliveira          | (21)91234-5678  | 21   |
+| Ana Paula Santos       | (31)99876-5432  | 31   |
+| Carlos Eduardo Pereira | (41)92345-6789  | 41   |
++------------------------+-----------------+------+
+8 rows in set (0.01 sec)
+
+
+
+EX:2-3
+mysql> CREATE DATABASE biblioteca;
+Query OK, 1 row affected (0.01 sec)
+
+mysql> USE biblioteca;
+Database changed
+mysql> CREATE TABLE emprestimos (
+    ->  id INT PRIMARY KEY AUTO_INCREMENT,
+    ->  id_livro INT NOT NULL,
+    ->  id_usuario INT NOT NULL,
+    ->  data_emprestimo DATETIME NOT NULL,
+    ->  data_devolucao_prevista DATE NOT NULL,
+    ->  data_devolucao_efetiva DATE,
+    ->  multa DECIMAL(10,2) DEFAULT 0.00
+    -> );
+Query OK, 0 rows affected (0.04 sec)
+
+mysql> INSERT INTO emprestimos (id_livro, id_usuario, data_emprestimo, data_devolucao_prevista, data_devolucao_efetiva, multa) VALUES
+    -> (101, 1, '2023-05-01 10:30:00', '2023-05-15', '2023-05-14', 0.000),
+    -> (102, 2, '2023-05-03 14:15:00', '2023-05-17', '2023-05-18', 5.00),
+    -> (103, 3, '2023-05-05 09:00:00', '2023-05-19', NULL, 0.00),
+    -> (104, 1, '2023-05-10 16:45:00', '2023-05-24', '2023-05-25', 3.50),
+    -> (105, 4, '2023-05-12 11:20:00', '2023-05-26', '2023-05-26', 0.00);
+Query OK, 5 rows affected (0.01 sec)
+Records: 5  Duplicates: 0  Warnings: 0
+
+mysql> SELECT
+    ->  id,
+    ->  DATEDIFF(data_devolucao_efetiva, data_devolucao_prevista) AS dias_atraso
+    -> FROM emprestimos
+    -> WHERE data_devolucao_efetiva > data_devolucao_prevista;
++----+-------------+
+| id | dias_atraso |
++----+-------------+
+|  2 |           1 |
+|  4 |           1 |
++----+-------------+
+2 rows in set (0.01 sec)
+
+mysql> SELECT
+    ->  id,
+    ->  DATEDIFF(CURRENT_DATE(), data_devolucao_prevista) AS dias_atraso
+    -> FROM emprestimos
+    -> WHERE data_devolucao_efetiva IS NULL
+    -> AND CURRENT_DATE() > data_devolucao_prevista;
++----+-------------+
+| id | dias_atraso |
++----+-------------+
+|  3 |         733 |
++----+-------------+
+1 row in set (0.00 sec)
+
+mysql> SELECT
+    ->  id,
+    ->  DATEDIFF(data_devolucao_efetiva, DATE(data_emprestimo)) AS dias_emprestimo
+    -> FROM emprestimos
+    -> WHERE data_devolucao_efetiva IS NOT NULL;
++----+-----------------+
+| id | dias_emprestimo |
++----+-----------------+
+|  1 |              13 |
+|  2 |              15 |
+|  4 |              15 |
+|  5 |              14 |
++----+-----------------+
+4 rows in set (0.00 sec)
+
+mysql> SELECT
+    ->  id,
+    ->  DATE_FORMAT(data_emprestimo, '%d/%m/%Y %H:%i') AS data_formatada
+    -> FROM emprestimos
+    -> WHERE MONTH(data_emprestimo) = MONTH(CURRENT_DATE())
+    -> AND YEAR(data_emprestimo) = YEAR(CURRENT_DATE());
+Empty set (0.01 sec)
+
+mysql> SELECT
+    ->  id,
+    ->  GREATEST(0, DATEDIFF(data_devolucao_efetiva, data_devolucao_previs
+    -> ta)) AS dias_atraso,
+    ->  GREATEST(0, DATEDIFF(data_devolucao_efetiva, data_devolucao_previs
+    -> ta)) * 1.00 AS multa_calculada
+    -> FROM emprestimos
+    -> WHERE data_devolucao_efetiva IS NOT NULL;
+ERROR 1583 (42000): Incorrect parameters in the call to native function 'to_days'
+mysql> SELECT
+    ->  id,
+    ->  GREATEST(0, DATEDIFF(data_devolucao_efetiva, data_devolucao_prevista)) AS dias_atraso,
+    ->  GREATEST(0, DATEDIFF(data_devolucao_efetiva, data_devolucao_prevista)) * 1.00 AS multa_calculada
+    -> FROM emprestimos
+    -> WHERE data_devolucao_efetiva IS NOT NULL;
++----+-------------+-----------------+
+| id | dias_atraso | multa_calculada |
++----+-------------+-----------------+
+|  1 |           0 |            0.00 |
+|  2 |           1 |            1.00 |
+|  4 |           1 |            1.00 |
+|  5 |           0 |            0.00 |
++----+-------------+-----------------+
+4 rows in set (0.01 sec)
+
+exercício 4
+
+mysql> CREATE DATABASE loja_construcao;
+Query OK, 1 row affected (0.01 sec)
+
+mysql> USE loja_construcao;
+Database changed
+mysql> CREATE TABLE produtos (
+    ->  id INT PRIMARY KEY AUTO_INCREMENT,
+    ->  nome VARCHAR(100) NOT NULL,
+    ->  preco_custo DECIMAL(10,2) NOT NULL,
+    ->  margem_lucro DECIMAL(5,2) NOT NULL,
+    ->  quantidade_estoque DECIMAL(10,3) NOT NULL,
+    ->  unidade_medida VARCHAR(10)
+    -> );
+Query OK, 0 rows affected (0.04 sec)
+
+mysql> INSERT INTO produtos (nome, preco_custo, margem_lucro, quantidade_estoque, unidade_medida) VALUES
+    -> ('Cimento CP II 32kg', 28.50, 30.00, 150.000, 'sacos'),
+    -> ('Tijolo Cerâmico', 0.85, 50.00, 5000.000, 'un'),
+    -> ('Areia Média', 45.00, 25.00, 12.500, 'm³'),
+    -> ('Brita 1', 60.00, 20.00, 8.750, 'm³'),
+    -> ('Tubo PVC 100mm', 22.40, 40.00, 120.000, 'un'),
+    -> ('Argamassa', 15.80, 35.00, 80.000, 'sacos');
+Query OK, 6 rows affected (0.01 sec)
+Records: 6  Duplicates: 0  Warnings: 0
+
+mysql>
+mysql> SELECT
+    ->  nome,
+    ->  preco_custo,
+    ->  margem_lucro,
+    ->  ROUND(preco_custo * (1 + margem_lucro / 100), 2) AS preco_venda
+    -> FROM produtos;
++--------------------+-------------+--------------+-------------+
+| nome               | preco_custo | margem_lucro | preco_venda |
++--------------------+-------------+--------------+-------------+
+| Cimento CP II 32kg |       28.50 |        30.00 |       37.05 |
+| Tijolo Cerâmico    |        0.85 |        50.00 |        1.28 |
+| Areia Média        |       45.00 |        25.00 |       56.25 |
+| Brita 1            |       60.00 |        20.00 |       72.00 |
+| Tubo PVC 100mm     |       22.40 |        40.00 |       31.36 |
+| Argamassa          |       15.80 |        35.00 |       21.33 |
++--------------------+-------------+--------------+-------------+
+6 rows in set (0.00 sec)
+
+mysql> SELECT
+    ->  nome,
+    ->  quantidade_estoque,
+    ->  unidade_medida,
+    ->  preco_custo,
+    ->  ROUND(quantidade_estoque * preco_custo * (1 + margem_lucro / 100),
+    -> 2) AS valor_total_estoque
+    -> FROM produtos;
++--------------------+--------------------+----------------+-------------+---------------------+
+| nome               | quantidade_estoque | unidade_medida | preco_custo | valor_total_estoque |
++--------------------+--------------------+----------------+-------------+---------------------+
+| Cimento CP II 32kg |            150.000 | sacos          |       28.50 |             5557.50 |
+| Tijolo Cerâmico    |           5000.000 | un             |        0.85 |             6375.00 |
+| Areia Média        |             12.500 | m³             |       45.00 |              703.13 |
+| Brita 1            |              8.750 | m³             |       60.00 |              630.00 |
+| Tubo PVC 100mm     |            120.000 | un             |       22.40 |             3763.20 |
+| Argamassa          |             80.000 | sacos          |       15.80 |             1706.40 |
++--------------------+--------------------+----------------+-------------+---------------------+
+6 rows in set (0.00 sec)
+
+mysql> SELECT
+    ->  nome,
+    ->  ROUND(preco_custo * (1 + margem_lucro / 100), 2) AS preco_original,
+    ->  ROUND(preco_custo * (1 + margem_lucro / 100) * 0.9, 2) AS preco_com_desconto
+    -> FROM produtos
+    -> WHERE
+    ->  (unidade_medida = 'un' AND quantidade_estoque > 100) OR
+    ->  (unidade_medida != 'un' AND quantidade_estoque > 10);
++--------------------+----------------+--------------------+
+| nome               | preco_original | preco_com_desconto |
++--------------------+----------------+--------------------+
+| Cimento CP II 32kg |          37.05 |              33.35 |
+| Tijolo Cerâmico    |           1.28 |               1.15 |
+| Areia Média        |          56.25 |              50.63 |
+| Tubo PVC 100mm     |          31.36 |              28.22 |
+| Argamassa          |          21.33 |              19.20 |
++--------------------+----------------+--------------------+
+5 rows in set (0.01 sec)
+
+mysql> SELECT
+    ->  nome,
+    ->  quantidade_estoque,
+    ->  CASE
+    ->  WHEN unidade_medida = 'un' THEN ROUND(quantidade_estoque)
+    ->  ELSE quantidade_estoque
+    ->  END AS quantidade_ajustada
+    -> FROM produtos;
++--------------------+--------------------+---------------------+
+| nome               | quantidade_estoque | quantidade_ajustada |
++--------------------+--------------------+---------------------+
+| Cimento CP II 32kg |            150.000 |             150.000 |
+| Tijolo Cerâmico    |           5000.000 |                5000 |
+| Areia Média        |             12.500 |              12.500 |
+| Brita 1            |              8.750 |               8.750 |
+| Tubo PVC 100mm     |            120.000 |                 120 |
+| Argamassa          |             80.000 |              80.000 |
++--------------------+--------------------+---------------------+
+6 rows in set (0.00 sec)
+
+mysql> SELECT
+    ->  nome,
+    ->  preco_custo,
+    ->  ROUND(preco_custo * (1 + margem_lucro / 100) / 32, 3) AS preco_por_kg
+    -> FROM produtos
+    -> WHERE nome LIKE '%kg%';
++--------------------+-------------+--------------+
+| nome               | preco_custo | preco_por_kg |
++--------------------+-------------+--------------+
+| Cimento CP II 32kg |       28.50 |        1.158 |
++--------------------+-------------+--------------+
+1 row in set (0.00 sec)
+
+exercício 5
+
+mysql> CREATE DATABASE sistema_rh;
+Query OK, 1 row affected (0.02 sec)
+
+mysql> USE sistema_rh;
+Database changed
+mysql> CREATE TABLE funcionarios (
+    ->  id INT PRIMARY KEY AUTO_INCREMENT,
+    ->  nome VARCHAR(100) NOT NULL,
+    ->  cargo VARCHAR(50) NOT NULL,
+    ->  salario_base DECIMAL(10,2) NOT NULL,
+    ->  data_admissao DATE NOT NULL,
+    ->  departamento VARCHAR(50),
+    ->  ativo BOOLEAN DEFAULT TRUE
+    -> );
+Query OK, 0 rows affected (0.04 sec)
+
+mysql> INSERT INTO funcionarios (nome, cargo, salario_base, data_admissao, departamento, ativo) VALUES
+    -> ('Ana Souza', 'Gerente', 8500.00, '2018-06-15', 'Administrativo', TRUE),
+    -> ('Carlos Mendes', 'Desenvolvedor', 6200.00, '2020-03-10', 'TI', TRUE),
+    -> ('Mariana Oliveira', 'Analista', 4800.00, '2021-11-22', 'Financeiro', TRUE),
+    -> ('Pedro Santos', 'Assistente', 3200.00, '2022-05-30', 'RH', TRUE),
+    -> ('Juliana Costa', 'Desenvolvedor', 5800.00, '2019-08-12', 'TI', FALSE),
+    -> ('Ricardo Pereira', 'Diretor', 12000.00, '2017-02-05', 'Administrativo', TRUE);
+Query OK, 6 rows affected (0.01 sec)
+Records: 6  Duplicates: 0  Warnings: 0
+
+mysql> SELECT
+    ->  nome,
+    ->  cargo,
+    ->  salario_base,
+    ->  CASE
+    ->  WHEN salario_base < 4000 THEN 'Até R$ 4.000'
+    ->  WHEN salario_base BETWEEN 4000 AND 7000 THEN 'Entre R$ 4.000 e
+    '> R$ 7.000'
+    ->  WHEN salario_base BETWEEN 7000 AND 10000 THEN 'Entre R$ 7.000
+    '> e R$ 10.000'
+    ->  ELSE 'Acima de R$ 10.000'
+    ->  END AS faixa_salarial
+    -> FROM funcionarios
+    -> WHERE ativo = TRUE;
++------------------+---------------+--------------+----------------------------+
+| nome             | cargo         | salario_base | faixa_salarial             |
++------------------+---------------+--------------+----------------------------+
+| Ana Souza        | Gerente       |      8500.00 | Entre R$ 7.000
+e R$ 10.000 |
+| Carlos Mendes    | Desenvolvedor |      6200.00 | Entre R$ 4.000 e
+R$ 7.000  |
+| Mariana Oliveira | Analista      |      4800.00 | Entre R$ 4.000 e
+R$ 7.000  |
+| Pedro Santos     | Assistente    |      3200.00 | Até R$ 4.000               |
+| Ricardo Pereira  | Diretor       |     12000.00 | Acima de R$ 10.000         |
++------------------+---------------+--------------+----------------------------+
+5 rows in set (0.01 sec)
+
+mysql> SELECT
+    ->  nome,
+    ->  data_admissao,
+    ->  CONCAT(
+    ->  TIMESTAMPDIFF(YEAR, data_admissao, CURRENT_DATE()), ' anos e '
+    -> ,
+    ->  TIMESTAMPDIFF(MONTH, data_admissao, CURRENT_DATE()) % 12, ' me
+    '> ses'
+    ->  ) AS tempo_empresa
+    -> FROM funcionarios;
++------------------+---------------+--------------------+
+| nome             | data_admissao | tempo_empresa      |
++------------------+---------------+--------------------+
+| Ana Souza        | 2018-06-15    | 6 anos e 11 me
+ses |
+| Carlos Mendes    | 2020-03-10    | 5 anos e 2 me
+ses  |
+| Mariana Oliveira | 2021-11-22    | 3 anos e 5 me
+ses  |
+| Pedro Santos     | 2022-05-30    | 2 anos e 11 me
+ses |
+| Juliana Costa    | 2019-08-12    | 5 anos e 9 me
+ses  |
+| Ricardo Pereira  | 2017-02-05    | 8 anos e 3 me
+ses  |
++------------------+---------------+--------------------+
+6 rows in set (0.01 sec)
+
+mysql> SELECT
+    ->  nome,
+    ->  data_admissao,
+    ->  CONCAT(
+    ->  TIMESTAMPDIFF(YEAR, data_admissao, CURRENT_DATE()), ' anos e ',
+    ->  TIMESTAMPDIFF(MONTH, data_admissao, CURRENT_DATE()) % 12, ' meses') AS tempo_empresa
+    -> FROM funcionarios;
++------------------+---------------+-------------------+
+| nome             | data_admissao | tempo_empresa     |
++------------------+---------------+-------------------+
+| Ana Souza        | 2018-06-15    | 6 anos e 11 meses |
+| Carlos Mendes    | 2020-03-10    | 5 anos e 2 meses  |
+| Mariana Oliveira | 2021-11-22    | 3 anos e 5 meses  |
+| Pedro Santos     | 2022-05-30    | 2 anos e 11 meses |
+| Juliana Costa    | 2019-08-12    | 5 anos e 9 meses  |
+| Ricardo Pereira  | 2017-02-05    | 8 anos e 3 meses  |
++------------------+---------------+-------------------+
+6 rows in set (0.00 sec)
+
+mysql> SELECT
+    ->  nome,
+    ->  salario_base,
+    ->  TIMESTAMPDIFF(YEAR, data_admissao, CURRENT_DATE()) AS anos_empresa,
+    ->  CASE
+    ->  WHEN TIMESTAMPDIFF(YEAR, data_admissao, CURRENT_DATE()) >= 3 THEN ROUND(salario_base * 0.05, 2)
+    ->  ELSE ROUND(salario_base * 0.03, 2)
+    ->  END AS bonus_anual
+    -> FROM funcionarios
+    -> WHERE ativo = TRUE;
++------------------+--------------+--------------+-------------+
+| nome             | salario_base | anos_empresa | bonus_anual |
++------------------+--------------+--------------+-------------+
+| Ana Souza        |      8500.00 |            6 |      425.00 |
+| Carlos Mendes    |      6200.00 |            5 |      310.00 |
+| Mariana Oliveira |      4800.00 |            3 |      240.00 |
+| Pedro Santos     |      3200.00 |            2 |       96.00 |
+| Ricardo Pereira  |     12000.00 |            8 |      600.00 |
++------------------+--------------+--------------+-------------+
+5 rows in set (0.00 sec)
+
+mysql> SELECT
+    ->  nome,
+    ->  cargo,
+    ->  IF(ativo, 'Ativo', 'Inativo') AS status_funcionario
+    -> FROM funcionarios;
++------------------+---------------+--------------------+
+| nome             | cargo         | status_funcionario |
++------------------+---------------+--------------------+
+| Ana Souza        | Gerente       | Ativo              |
+| Carlos Mendes    | Desenvolvedor | Ativo              |
+| Mariana Oliveira | Analista      | Ativo              |
+| Pedro Santos     | Assistente    | Ativo              |
+| Juliana Costa    | Desenvolvedor | Inativo            |
+| Ricardo Pereira  | Diretor       | Ativo              |
++------------------+---------------+--------------------+
+6 rows in set (0.01 sec)
+
+mysql>
+mysql> SELECT
+    ->  nome,
+    ->  salario_base AS salario_bruto,
+    ->  CASE
+    ->  WHEN salario_base > 5000 THEN ROUND(salario_base * 0.725, 2)
+    ->  ELSE ROUND(salario_base * 0.80, 2)
+    ->  END AS salario_liquido_estimado
+    -> FROM funcionarios
+    -> WHERE ativo = TRUE;
++------------------+---------------+--------------------------+
+| nome             | salario_bruto | salario_liquido_estimado |
++------------------+---------------+--------------------------+
+| Ana Souza        |       8500.00 |                  6162.50 |
+| Carlos Mendes    |       6200.00 |                  4495.00 |
+| Mariana Oliveira |       4800.00 |                  3840.00 |
+| Pedro Santos     |       3200.00 |                  2560.00 |
+| Ricardo Pereira  |      12000.00 |                  8700.00 |
++------------------+---------------+--------------------------+
+5 rows in set (0.00 sec)
